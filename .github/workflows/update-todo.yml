@@ -1,12 +1,8 @@
 name: Update TODO cache
 
 on:
-  schedule:
-    - cron: "0 0,6,11 * * *" # 北京时间每天 08:00 / 14:00 / 19:00
+  # Automatic schedule/push triggers disabled (source repos migrated to CERN GitLab).
   workflow_dispatch:
-  push:
-    paths:
-      - 'data/todo-sources.json'
 
 permissions:
   contents: write
