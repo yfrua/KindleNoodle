@@ -1,8 +1,7 @@
 name: Sync from upstream
 
 on:
-  schedule:
-    - cron: "30 0 * * *" # 上游 00:10 UTC 跑完 fetch 之后每天合并一次
+  # Automatic schedule disabled: fork now fetches AI HOT directly via fetch-aihot.yml.
   workflow_dispatch:
 
 permissions:

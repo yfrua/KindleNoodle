@@ -38,8 +38,8 @@ Tabs are `#page-0`…`#page-5` in one file: 0 = clock (flip/module styles), 1 = 
 ## Data pipeline (AI daily report)
 
 - The app reads `data/daily.json` for today's issue (schema: `{date, attribution, lead, sections:[{label, items:[{title, summary, sourceUrl, sourceName, permalink, attribution}]}], flashes}`) and, for the past-issues feature, `data/dailies-index.json` (last 30 issues: `{count, items:[{date, leadTitle, ...}]}`) and `data/archive/YYYY-MM-DD.json` (same schema as `daily.json`).
-- This fork does not fetch AI HOT itself: `.github/workflows/sync-upstream.yml` daily-merges `upstream/main` (ZH-Labs/KindleNoodle, where the fetch workflow and its external cron-job.org trigger live) into this repo. Don't hand-edit `data/` here — local changes break the clean daily merge.
-- `data/archive/YYYY-MM-DD.json` and `data/dailies-index.json` are committed by upstream and are read by the past-issues feature — don't delete them.
+- This fork now fetches AI HOT itself: `.github/workflows/fetch-aihot.yml` runs `scripts/fetch_aihot.py` daily at `15 0 * * *` and `15 4 * * *` UTC (plus `workflow_dispatch`), fetching from `https://aihot.news/api/v1` with `Accept-Encoding: gzip`, normalizing v1 payloads into the flat schema expected by `index.html`, updating `data/daily.json`, `data/dailies-index.json` (last 30 issues), and `data/archive/YYYY-MM-DD.json` (auto-backfilling any missing dates in the 30-day index), and committing only on change. `.github/workflows/sync-upstream.yml` has its automatic schedule disabled (`workflow_dispatch` only) because upstream froze on `2026-10-31` after the legacy `/api/public/*` API sunset.
+- `data/archive/YYYY-MM-DD.json` and `data/dailies-index.json` are read by the past-issues feature — don't delete them.
 - All data JSON is single-line (no trailing newline), so `wc -l` reporting 0 is normal, not a broken file.
 
 ## Past issues (往期日报) — inside daily mode (page-5)
